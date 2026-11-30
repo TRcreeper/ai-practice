@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我的 PPT 模板架</title>
+  <link rel="stylesheet" href="library.css"><link rel="stylesheet" href="example/motion/picker.css"><script defer src="catalog.js"></script><script defer src="example/motion/picker.js"></script><script defer src="library.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header><span class="book-mark" aria-hidden="true"></span><span>个人资料库</span></header>
+    <div class="mast"><div><h1>我的 PPT 模板架</h1><p>为下一次上台，存一份自己愿意用的模板。</p></div><button id="add" class="primary" type="button">添加本机模板</button></div>
+    <section aria-labelledby="browse"><div class="toolbar"><h2 id="browse">全部模板</h2><label class="search">查找模板<input id="query" type="search" placeholder="输入名称或用途" autocomplete="off"></label></div>
+      <div id="filters" class="filters" aria-label="按用途筛选"></div>
+      <p id="count" role="status" class="count"></p><div id="cards" class="cards"></div>
+    </section>
+    <p id="status" class="status" role="status"></p>
+    <details class="help"><summary>看一次完整的套版示例</summary><p>用《一次校园观察》模板，配一份虚构的三页提纲，得到《午休去哪儿自习？》。下载后可在 PowerPoint 或 WPS 中改一行文字。</p><p><a href="example/自习地点提纲.txt" download>下载示例提纲</a>　<a href="example/study-space.pptx" download>下载套版成品</a></p></details>
+    <details class="help"><summary>怎样把我的模板给全班使用？</summary><p>“添加本机模板”会把原件存在当前浏览器。公开目录由 <code>catalog.js</code> 管理。把可分享的原件和封面放进 <code>templates/</code>，请 Codex 参照已有条目更新目录，再把这几个文件一起提交到 GitHub Pages。</p></details>
+  </main>
+  <dialog id="editor" aria-labelledby="edit-title"><form id="upload-form">
+    <div class="dialog-head"><h2 id="edit-title">添加本机模板</h2><button type="button" data-close>关闭</button></div>
+    <label>选择 PPTX 文件<input id="file" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" required></label>
+    <label>模板名称<input id="name" maxlength="64" required></label>
+    <label>用途<select id="category"><option>课程汇报</option><option>社团提案</option><option>读书分享</option><option>其他</option></select></label>
+    <label>封面图片（可选）<input id="cover" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <p class="fine">本机收藏可搜索、可下载。刷新后请用同一浏览器、同一网址打开。</p><p class="error" id="upload-error" role="alert"></p>
+    <button type="submit" id="save" class="primary">保存到本机收藏</button>
+  </form></dialog>
+  <dialog id="instruction" aria-labelledby="prompt-title"><div class="dialog-head"><h2 id="prompt-title">用这份模板做 PPT</h2><button type="button" data-close>关闭</button></div>
+    <p>把模板和提纲放在同一文件夹。想加动效时，再把选中的课堂 GIF 放进去，一起交给 Codex。</p>
+    <div class="ppt-picker" id="shelf-motion"></div><textarea id="prompt-text" rows="7" readonly aria-label="可复制的套版提示词"></textarea>
+    <button type="button" id="copy-prompt" class="primary">复制提示词</button><p id="copy-status" role="status" class="fine"></p>
+  </dialog>
+</body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同样选了 6 门课，大家通过了几门？ · 学生实践任务</title>
+  <link rel="stylesheet" href="../课程样式/guide.css">
+  <script defer src="../课程样式/lesson.js"></script>
+  <style>
+    .base-figure { max-width: 31rem; margin: 1rem 0; }
+    .base-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .downloads { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; }
+    .source { margin: 1rem 0 0; font-size: .92rem; color: var(--muted); }
+    .source summary { cursor: pointer; font-weight: 650; color: var(--green); }
+    .source p { margin: .5rem 0; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="../index.html">学生实践任务</a>
+    <nav class="nav" aria-label="课程导航"><a href="../index.html#art">AI 绘图</a><a href="index.html">改图示例</a></nav>
+  </div></header>
+  <main class="wrap">
+    <header class="hero lesson-hero">
+      <p class="topic">AI 绘图 · 命题任务 · 20–30 分钟</p>
+      <h1>同样选了 6 门课，大家通过了几门？</h1>
+      <p>上次用这份数据预测学业状况，这次用它做一张汇报图。假设你只有一页 PPT，希望听众记住哪个数字？你来选重点、写提示词，Codex 负责改图。</p>
+      <div class="actions"><a class="primary" href="#start">从原图开始</a><a class="secondary" href="index.html">看改图示例</a></div>
+    </header>
+    <div class="lesson-layout">
+      <article id="start">
+        <section class="step">
+          <span class="number">01</span><div>
+            <h2>看原图，选一个想讲的数字</h2>
+            <p>在公开原表的 4424 名学生中，有 1910 人第一学期恰好注册了 6 门课。横轴是通过的门数，纵轴是对应的人数。你想讲 948 人六门全过，还是 346 人只差一门？也可以选自己的观察。</p>
+            <figure class="base-figure"><img src="起步素材/base.png" width="1920" height="1080" alt="灰色柱状图。通过 0 至 6 门课的学生依次有 218、47、56、96、199、346、948 人。"></figure>
+            <p>从材料包复制一份「03-科研绘图」里的「起步素材」文件夹，取名「我的改图」，用 Codex 打开它。原图、数据和可供 Codex 修改的 Python 脚本都在里面。</p>
+            <div class="downloads"><a href="起步素材/base.png" target="_blank" rel="noopener">原图 PNG</a><a href="起步素材/data.csv" target="_blank" rel="noopener">数据 CSV</a><a href="起步素材/plot.py" target="_blank" rel="noopener">绘图脚本</a></div>
+          </div>
+        </section>
+        <section class="step">
+          <span class="number">02</span><div>
+            <h2>把你的想法说给 Codex</h2>
+            <p>把方括号换成你自己的话。除了想强调的数字，还可以说说希望这张图看起来是什么样子，比如「像课本里的插图，颜色少，数字大」。</p>
+            <div class="prompt"><div class="prompt-head"><span>第一轮提示词</span><button type="button" class="copy">复制提示词</button></div>
+              <pre>请看 base.png 和 data.csv。我要用一页 PPT 介绍第一学期注册 6 门课的这群学生，希望听众第一眼就看到［你想讲的发现］。我希望这张图看起来［你的配色或排版想法］。请帮我重画，可以用 Python。保留 0 到 6 门的顺序、各组人数和从零起的纵轴，另存为「第一稿」，给我看图。</pre>
+            </div>
+          </div>
+        </section>
+        <section class="step">
+          <span class="number">03</span><div>
+            <h2>缩小看三秒，再改一处</h2>
+            <p>把第一稿缩到半个屏幕，看三秒。哪个数字先吸引你？挑一处你想改的地方告诉 Codex。如果你讲的是只差一门的学生，可以这样说。</p>
+            <div class="prompt"><div class="prompt-head"><span>第二轮提示词示例</span><button type="button" class="copy">复制提示词</button></div>
+              <pre>缩小看时，我只注意到最高的那根柱子。请把「5 门」单独标成橙色，其余柱子用蓝灰色，再把这组的「346 人」放大到坐在后排也能看清。另存为「第二稿」。</pre>
+            </div>
+          </div>
+        </section>
+        <section class="step">
+          <span class="number">04</span><div>
+            <h2>挑一稿放进汇报</h2>
+            <p>把原图和你最满意的一稿并排看。对照 data.csv 核对七根柱子的门数和人数，再看纵轴是否从零起。交这两张图和一句你实际用过的提示词，说说它让哪条信息更容易看见了。</p>
+          </div>
+        </section>
+        <details class="source" id="data-source"><summary>查看数据来源和筛选方法</summary>
+          <p>从 UCI 697 完整公开表中筛出 <code>Curricular units 1st sem (enrolled)</code> 等于 6 的记录，按 <code>Curricular units 1st sem (approved)</code> 统计各组人数。一行代表一名学生，本题提供分组后的七行 CSV。</p>
+          <p>Realinho、Vieira Martins、Machado 和 Baptista（2021），<i>Predict Students’ Dropout and Academic Success</i>。本课对原始数据做了筛选、汇总和绘图。<a href="https://doi.org/10.24432/C5MC89">UCI 原始数据</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        </details>
+      </article>
+      <aside class="aside"><h2>完成时留下</h2><ul><li>起始柱状图</li><li>你选中的改稿</li><li>一句提示词和选稿理由</li></ul><h3>参考改稿</h3><p>示例强调通过 5 门的学生。你也可以让另一组成为整张图的重点。</p><a href="index.html">看两张图的对照</a></aside>
+    </div>
+  </main>
+</body>
+</html>

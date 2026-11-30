@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同一张柱状图的改前与改后 · 学生实践任务</title>
+  <link rel="stylesheet" href="../课程样式/guide.css">
+  <style>
+    .demo-hero { padding-bottom: 1.65rem; }
+    .demo-hero h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .pair figure { background: var(--paper); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+    .pair figcaption { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .65rem 1rem; border-bottom: 1px solid var(--line); }
+    .pair h2 { font-size: 1.18rem; }
+    .pair figcaption a { font-size: .9rem; }
+    .pair img { display: block; width: 100%; height: auto; }
+    .choice { max-width: 48rem; margin: 1.75rem 0 3rem; }
+    .choice h2 { font-size: 1.35rem; }
+    .choice blockquote { margin: .6rem 0; border-left: 3px solid #aa4227; padding: .3rem 0 .3rem 1rem; font-size: 1.07rem; }
+    .choice p { color: var(--muted); }
+    @media (max-width: 780px) { .pair { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="../index.html">学生实践任务</a>
+    <nav class="nav" aria-label="课程导航"><a href="../index.html#art">AI 绘图</a><a href="教程.html">看教程</a></nav>
+  </div></header>
+  <main class="wrap">
+    <header class="hero demo-hero"><p class="topic">命题任务 · 改图示例</p><h1>让听众先看到「5 门」这一组</h1><p>第一学期恰好注册 6 门课的 1910 人里，948 人全部通过。原图里这根柱子最高，汇报人这次想讲的是旁边那 346 人。</p></header>
+    <div class="pair">
+      <figure><figcaption><h2>起始图</h2><a href="起步素材/base.png" target="_blank" rel="noopener">打开原图</a></figcaption>
+        <img src="起步素材/base.png" width="1920" height="1080" alt="灰色柱状图，通过 0 至 6 门课的学生依次有 218、47、56、96、199、346、948 人。">
+      </figure>
+      <figure><figcaption><h2>一种改稿</h2><a href="示例改稿.png" target="_blank" rel="noopener">打开改稿</a></figcaption>
+        <img src="示例改稿.png" width="1920" height="1080" alt="同样的七根柱子。通过 5 门的柱子用橙色并标注 346 人，其他六根为蓝灰色。最高的仍为通过 6 门的 948 人。">
+      </figure>
+    </div>
+    <section class="choice">
+      <h2>这版可以怎样提要求？</h2>
+      <blockquote>我想讲只差一门就全过的学生。请把这个发现写进标题，用橙色突出「5 门」的柱子，把 346 人标大一点。其余六根用蓝灰色，照原顺序排列。</blockquote>
+      <p>如果你想讲的是六门全部通过的 948 人，你会怎么改标题和配色？</p>
+      <div class="actions"><a class="primary" href="教程.html#start">用这张原图试一版</a></div>
+    </section>
+  </main>
+  <footer class="course-foot"><div class="wrap">数据由 Realinho 等人（2021）整理，本课按第一学期通过门数汇总。<a href="https://doi.org/10.24432/C5MC89">UCI 697</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="教程.html#data-source">查看统计口径</a></div></footer>
+</body>
+</html>

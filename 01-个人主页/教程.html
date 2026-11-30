@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>用 Codex 做自己的第一张主页 · 学生教程</title><link rel="stylesheet" href="../课程样式/guide.css"><script defer src="../课程样式/lesson.js"></script>
+<style>
+  .home-motion { margin-top: 1.5rem; }
+  .home-motion h3 { font-size: 1.25rem; }
+  .motion-options details { margin: .55rem 0; border: 1px solid var(--line); border-radius: 5px; background: white; }
+  .motion-options summary { padding: .65rem .9rem; color: var(--green); font-weight: 650; cursor: pointer; }
+  .motion-body { padding: 0 .9rem .45rem; }
+  .motion-links { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1.1rem; }
+</style></head>
+<body><header class="top"><div class="wrap top-inner"><a class="brand" href="../index.html">学生实践任务</a><nav class="nav"><a href="../index.html#web">返回网页制作任务</a></nav></div></header>
+<main class="wrap"><header class="hero lesson-hero"><p class="topic">网页制作 · 命题任务</p><h1>用 Codex 做自己的第一张主页</h1><p>让访客在 30 秒内了解你的一项兴趣、打开一件作品。你提供素材、判断页面好不好用，Codex 负责建站、修改和发布。</p><div class="facts"><span><b>参考用时</b>35–50 分钟，另留发布等待时间</span><span><b>准备</b>Codex、一张可公开的作品图、自己的 GitHub 账号</span></div><div class="actions"><a class="primary" href="index.html">打开成品 Demo</a><a class="secondary" href="#start">开始动手</a><a class="secondary" href="#home-effects">挑主页动效</a><a class="secondary" href="../公网部署.html">公网部署教程</a></div></header>
+<div class="lesson-layout"><article id="start" aria-label="实践步骤">
+<section class="step"><span class="number" aria-hidden="true">01</span><div><h2>把自己的素材交给 Codex</h2><p>打开 Demo，试试作品大图和配色卡。你可以展示一张照片、游戏速写、上次实践的预测结果截图，或材料里的<a href="artwork.webp">示例插画</a>。在 Codex 打开自己的练习文件夹，放入图片。把方括号换成你的内容。</p><div class="prompt"><div class="prompt-head"><span>让 Agent 读材料，先问清再动手</span><button type="button" class="copy">复制提示词</button></div><pre>我想做一个中文个人主页。昵称是［昵称］，我喜欢［兴趣］，想展示《［作品名］》。请看当前文件夹中的作品图，先复述读者应该记住什么，再问我一个需要我决定的问题。等我回答后建站。</pre></div></div></section>
+<section class="step"><span class="number" aria-hidden="true">02</span><div><h2>让它交付一张能打开的网页</h2><div class="prompt"><div class="prompt-head"><span>在同一对话继续</span><button type="button" class="copy">复制提示词</button></div><pre>请把第一版放在当前目录下的我的主页/，入口叫 index.html。页面有一句自我介绍、一件带图作品和关于我。作品区要能打开、关闭大图，手机竖屏也能看清。把用到的图片复制进去，使用相对路径。请实际生成文件，启动本地预览，把打开地址和你改过的文件告诉我。</pre></div><p>打开它给的预览地址。从页首进入作品区、点开大图、关闭，再把窗口缩到手机宽度。每点一次，看看浏览器实际做了什么。</p></div></section>
+<section class="step"><span class="number" aria-hidden="true">03</span><div><h2>用一次观察指挥它改版</h2><p>选一处你自己遇到的问题。比如作品图能点，但页面上看不出怎样放大。把你的操作和看到的现象告诉 Codex。</p><div class="prompt"><div class="prompt-head"><span>从现象写修改指令</span><button type="button" class="copy">复制提示词</button></div><pre>我从首页找到了作品，但没看出图片可以放大。请加一个清楚的“查看整张作品”按钮，和图片共用同一个大图。修改后验证打开、关闭和 390 像素宽度下的布局，报告你实际检查了什么。我会自己再点一遍。</pre></div>
+  <div class="home-motion" id="home-effects">
+    <h3>给自己的主页挑一种动效</h3>
+    <p>想让访客先注意到作品、昵称，还是某个值得点的按钮？展开喜欢的一款，在林禾的主页里试玩，再把提示词复制到自己的建站对话。四个课堂示例都能离线打开，也可以把材料里的 <code>01-个人主页/index.html</code> 作为参考附件发给 Codex。</p>
+    <div class="motion-options">
+      <details name="home-motion" open><summary>作品图 · 会随指针倾斜的立体卡片</summary><div class="motion-body">
+        <p>适合插画、摄影或游戏封面。把鼠标从画面一角移到对角，看画面和反光怎样错开。点一下仍会打开完整作品。</p>
+        <p class="motion-links"><a href="index.html?effect=tilt#art-preview" target="_blank" rel="noopener">在作品图上试</a><a href="https://atroposjs.com/" target="_blank" rel="noopener">看 Atropos 原作</a></p>
+        <div class="prompt"><div class="prompt-head"><span>给我的作品加一点纵深</span><button type="button" class="copy">复制提示词</button></div><pre>请改我刚做好的个人主页。参考 Atropos（https://atroposjs.com/），让作品封面朝鼠标方向轻轻倾斜，图像和一层淡淡的反光有一点错位。指针移开时回正。访客仍能点击图片、按回车或用手机轻点打开原来的大图。请用本地 CSS 和 JavaScript 实现，给我看改后的作品卡。</pre></div>
+      </div></details>
+      <details name="home-motion"><summary>首屏背景 · 指尖点亮一片点阵</summary><div class="motion-body">
+        <p>适合喜欢游戏界面或科技感的主页。把鼠标移过自我介绍，附近的点会亮起来。在深色空白处轻点一下，还会泛起一圈涟漪。</p>
+        <p class="motion-links"><a href="index.html?effect=dots#top" target="_blank" rel="noopener">在首屏点亮点阵</a><a href="https://reactbits.dev/backgrounds/dot-grid" target="_blank" rel="noopener">看 React Bits 的 Dot Grid</a></p>
+        <div class="prompt"><div class="prompt-head"><span>把颜色换成自己的选择</span><button type="button" class="copy">复制提示词</button></div><pre>参考 Dot Grid（https://reactbits.dev/backgrounds/dot-grid），在我主页的首屏介绍后面做一层深色点阵。让指针附近的点亮成［我喜欢的颜色］，手机轻点时从指尖扩出一圈涟漪。把昵称、介绍和“看我的作品”按钮放在点阵上面，保证文字清楚、按钮可点。请做成能在本地和 GitHub Pages 打开的版本。</pre></div>
+      </div></details>
+      <details name="home-motion"><summary>个人签名 · 像终端一样打出昵称</summary><div class="motion-body">
+        <p>打开页面，看“我是林禾。”逐字出现。句子写完就停，刷新可以重播。你可以换成自己的昵称，或者一句很短的自我介绍。</p>
+        <p class="motion-links"><a href="index.html?effect=type#top" target="_blank" rel="noopener">看签名出现</a><a href="https://mattboldt.com/demos/typed-js/" target="_blank" rel="noopener">看 Typed.js 原作</a></p>
+        <div class="prompt"><div class="prompt-head"><span>把方括号换成自己的签名</span><button type="button" class="copy">复制提示词</button></div><pre>参考 Typed.js（https://mattboldt.com/demos/typed-js/），让我的首页签名“［我是某某。］”像终端一样逐字出现，约一秒写完，光标随后消失。请给整句留好位置，让下面的按钮保持原位。打开系统的“减少动态效果”时直接显示全文。把改好的页面给我，我想刷新看一次。</pre></div>
+      </div></details>
+      <details name="home-motion"><summary>配色卡 · 点一下，弹出同色小星星</summary><div class="motion-body">
+        <p>适合展示海报、插画或照片。先点“橱窗杏”，再点“深海蓝”，比较色值和星星的颜色。键盘也可以用 Tab 选色、用回车触发。</p>
+        <p class="motion-links"><a href="index.html?effect=stars#palette" target="_blank" rel="noopener">在配色卡上试</a><a href="https://www.kirilv.com/canvas-confetti/#stars" target="_blank" rel="noopener">看 Canvas Confetti 的 Stars</a></p>
+        <div class="prompt"><div class="prompt-head"><span>用自己作品里的颜色</span><button type="button" class="copy">复制提示词</button></div><pre>参考 Canvas Confetti 的 Stars（https://www.kirilv.com/canvas-confetti/#stars），给我的作品加一张三色配色卡，可以从作品图里取色。点一个颜色时显示色值，在这个按钮周围弹出几颗同色小星星，一秒内散去。手机轻点或键盘按回车都能选色。请在我现有的主页上做好，让我试两种颜色。</pre></div>
+      </div></details>
+    </div>
+    <details class="example-prompt"><summary>用自己收藏的网页当参考</summary><div class="prompt"><div class="prompt-head"><span>说清触发动作和想看到的变化</span><button type="button" class="copy">复制提示词</button></div><pre>我喜欢［网页链接］里［哪一个元素］的动效。请在我主页的［位置］做一个适合我作品的版本。访客［移动鼠标、轻点或滚动］时，我希望看到［具体变化］。颜色取自我的作品，手机上也能使用。请把它放进当前主页，我试过后再告诉你想调哪里。</pre></div></details>
+  </div>
+</div></section>
+<section class="step"><span class="number" aria-hidden="true">04</span><div><h2>发布到公网，再更新一次</h2><p>按<a href="../公网部署.html">GitHub Pages 免费公网部署教程</a>完成首发。示例只需发布 <code>index.html</code> 和 <code>artwork.webp</code>。自己的主页以实际引用的文件为准。</p><div class="prompt"><div class="prompt-head"><span>交给 Codex 发布</span><button type="button" class="copy">复制提示词</button></div><pre>按部署教程，把“我的主页”作为独立网站发布到我自己的 GitHub Pages 公开项目仓库，仓库名用 my-homepage。先列出将公开的文件。发布成功后给我实际站点网址，检查作品图能打开。然后按我给的新作品说明更新同一网址。</pre></div><p>用手机流量或未登录的浏览器打开公网链接，找到兴趣、打开作品。刷新确认更新后的作品说明已经出现。</p></div></section>
+</article><aside class="aside"><h2>完成后交什么</h2><ul><li>公网网址和一张已发布页面的截图。</li><li>一条你发给 Codex 的修改指令，以及自己复测后的结果。</li></ul><h3>自己怎么验证</h3><p>从公网首页进入，用 30 秒找到兴趣和作品，查看并关闭大图。</p><h3>本题材料</h3><ul><li><a href="index.html">林禾的个人主页</a></li><li><a href="#home-effects">四种主页动效与提示词</a></li><li><a href="artwork.webp">示例插画</a></li><li><a href="../公网部署.html">免费公网部署全过程</a></li></ul></aside></div></main><footer class="course-foot"><div class="wrap"><a href="../index.html">返回四个实践任务</a></div></footer></body></html>

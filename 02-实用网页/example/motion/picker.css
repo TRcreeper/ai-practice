@@ -1,0 +1,11 @@
+.ppt-picker { margin: .8rem 0; }
+.ppt-picker .motion-select { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; font-weight: 650; }
+.ppt-picker select { max-width: 100%; padding: .36rem .6rem; font: inherit; background: white; color: #24443f; border: 1px solid #a8bdb1; border-radius: 4px; }
+.ppt-picker .motion-asset { display: grid; grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr); gap: .7rem 1rem; align-items: center; margin: .7rem 0 0; padding: .6rem; border: 1px solid #c5d1c8; border-radius: 5px; background: white; }
+.ppt-picker .motion-asset[hidden] { display: none; }
+.ppt-picker img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.ppt-picker figcaption { font-size: .92rem; color: #425c55; }
+.ppt-picker figcaption p { margin: 0 0 .35rem; }
+.ppt-picker figcaption div { display: flex; flex-wrap: wrap; gap: .15rem .9rem; }
+.ppt-picker a { color: #265c54; text-underline-offset: .2em; }
+@media (max-width: 550px) { .ppt-picker .motion-asset { grid-template-columns: 1fr; } }
