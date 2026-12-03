@@ -1,0 +1,36 @@
+[hidden] { display: none !important; }
+.wall-hero { padding-bottom: 2rem; }
+.wall-hero h1 { margin-top: 0; }
+.wall-layout { display: grid; grid-template-columns: minmax(270px, 0.76fr) minmax(0, 1.35fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; padding-bottom: 4rem; }
+.submit-box { padding: 1.3rem 1.5rem 1.55rem; background: var(--pale); border: 1px solid var(--line); border-radius: 8px; }
+.submit-box h2, .gallery h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+form label { display: block; margin: .95rem 0 .3rem; font-weight: 650; }
+label span, .hint, #list-status { color: var(--muted); }
+label span, .hint { font-size: .9rem; }
+form input { display: block; width: 100%; min-height: 2.6rem; color: var(--ink); background: var(--paper); border: 1px solid #8eaaa0; border-radius: 4px; font: inherit; padding: .42rem .6rem; }
+form input:focus-visible { outline: 3px solid #aa602d; outline-offset: 2px; }
+input[type=file] { font-size: .94rem; padding: .35rem; }
+input::file-selector-button { padding: .25rem .6rem; margin-right: .6rem; font: inherit; border: 1px solid var(--line); background: var(--pale); color: var(--ink); border-radius: 3px; cursor: pointer; }
+.hint { line-height: 1.55; margin-top: .4rem; }
+.publish { width: 100%; margin: 1.25rem 0 .15rem; }
+button:disabled { cursor: wait; opacity: .7; }
+.notice:not(:empty) { margin-top: .8rem; }
+.notice.error, #list-status.error { color: #873d26; }
+.result-link { display: inline-block; margin-top: .55rem; font-weight: 650; }
+.gallery { border-top: 2px solid var(--green); padding-top: .85rem; min-width: 0; }
+.gallery .section-head { margin-bottom: .6rem; }
+.work-list { margin: .8rem 0 0; padding: 0; list-style: none; }
+.work-list li { border-top: 1px solid var(--line); }
+.work-link { display: block; padding: 1rem .2rem; text-decoration: none; overflow-wrap: anywhere; }
+.work-link:hover strong { text-decoration: underline; }
+.work-link strong { display: block; line-height: 1.4; font-family: var(--serif); font-size: 1.42rem; color: var(--ink); }
+.work-link span { display: block; margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+.viewer-head { padding: 1.5rem 0 1rem; }
+.viewer-head h1 { margin: .65rem 0 0; line-height: 1.22; font-size: clamp(1.8rem, 4.5vw, 3.2rem); overflow-wrap: anywhere; }
+.viewer-head .actions { margin-top: .65rem; }
+#work-frame { display: block; width: 100%; height: 75vh; min-height: 380px; margin-bottom: 1.5rem; border: 1px solid var(--line); border-radius: 6px; background: white; }
+@media (max-width: 720px) {
+  .wall-layout { grid-template-columns: 1fr; }
+  .submit-box { padding: 1.1rem; }
+  #work-frame { min-height: 320px; }
+}

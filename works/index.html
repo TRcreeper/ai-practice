@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>班级作品墙 · 学生实践任务</title>
+  <link rel="stylesheet" href="../课程样式/guide.css">
+  <link rel="stylesheet" href="works.css">
+  <script src="works.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="../index.html">学生实践任务</a>
+    <nav class="nav" aria-label="课程导航"><a href="../index.html">课程首页</a><a href="./">班级作品墙</a></nav>
+  </div></header>
+  <main class="wrap">
+    <noscript><p class="notice">请开启浏览器的 JavaScript，以便提交或打开作品。</p></noscript>
+    <section id="wall">
+      <div class="hero wall-hero"><h1>班级作品墙</h1><p>交一份自己做的网页，也打开同学的作品玩一玩。</p></div>
+      <div class="wall-layout">
+        <section class="submit-box" aria-labelledby="submit-heading">
+          <h2 id="submit-heading">提交网页</h2>
+          <form id="upload">
+            <label for="file">HTML 文件</label>
+            <input id="file" type="file" accept=".html,text/html" required aria-describedby="file-hint">
+            <p id="file-hint" class="hint">每次一个 .html，最大 8 MiB。请让 Codex 把本机图片、样式和脚本打包进这一个文件。</p>
+            <label for="author">作品署名 <span>选填</span></label>
+            <input id="author" type="text" maxlength="30" placeholder="昵称或小组名" autocomplete="off">
+            <div id="code-row">
+              <label for="class-code">课堂提交码</label>
+              <input id="class-code" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" aria-describedby="code-hint">
+              <p class="hint" id="code-hint">使用老师发的课堂链接进入，会自动填好。</p>
+            </div>
+            <button class="primary publish" id="publish" type="submit">提交并发布</button>
+            <p class="hint">发布后，知道作品网址的人都可以打开。</p>
+          </form>
+          <p id="upload-status" class="notice" role="status" aria-live="polite"></p>
+          <a id="just-published" class="result-link" hidden>打开刚发布的作品</a>
+        </section>
+        <section class="gallery" aria-labelledby="gallery-heading">
+          <div class="section-head"><h2 id="gallery-heading">全班作品</h2><button type="button" id="refresh" class="secondary">刷新</button></div>
+          <p id="list-status" role="status" aria-live="polite">正在读取作品…</p>
+          <ul id="works-list" class="work-list" aria-label="已发布的作品"></ul>
+        </section>
+      </div>
+    </section>
+    <section id="detail" hidden>
+      <div class="viewer-head">
+        <a href="./">返回作品墙</a>
+        <h1 id="work-title">打开作品</h1>
+        <p class="hint" id="work-info"></p>
+        <div class="actions" id="viewer-actions" hidden>
+          <button class="secondary" id="share" type="button">复制作品链接</button>
+          <button class="secondary" id="withdraw" type="button" hidden>撤回我的作品</button>
+        </div>
+        <p role="status" id="viewer-status" class="notice">正在读取作品…</p>
+      </div>
+      <iframe id="work-frame" sandbox="allow-scripts" referrerpolicy="no-referrer" title="学生网页作品" hidden></iframe>
+    </section>
+  </main>
+</body>
+</html>
