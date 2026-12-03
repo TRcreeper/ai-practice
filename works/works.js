@@ -206,7 +206,8 @@ async function showWork(id) {
   try {
     const work = await (await api('/' + id)).json();
     const file = await api('/' + id + '/file');
-    const source = new TextDecoder(work.charset).decode(await file.arrayBuffer());
+    const original = await file.blob();
+    const source = new TextDecoder(work.charset).decode(await original.arrayBuffer());
     const frame = $('work-frame');
     const policy = "default-src 'none'; script-src 'unsafe-inline' https: blob:; style-src 'unsafe-inline' https:; img-src data: blob: https:; font-src data: https:; media-src data: blob: https:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'";
     frame.srcdoc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + policy + '"><meta name="referrer" content="no-referrer">' + source;
@@ -215,6 +216,9 @@ async function showWork(id) {
     document.title = work.title + ' · 班级作品墙';
     $('work-title').textContent = work.title;
     $('work-info').textContent = caption(work);
+    const download = $('download');
+    download.href = URL.createObjectURL(original);
+    download.download = work.name;
     $('viewer-actions').hidden = false;
     notice(status, '');
   } catch (error) {
